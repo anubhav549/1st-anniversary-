@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary, Wifey ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #f8e8e8;
+            --accent-rose: #e8b4b8;
+            --deep-rose: #d4949a;
+            --warm-white: #fefefe;
+            --soft-gray: #6b7280;
+            --dark-text: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--warm-white) 100%);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--accent-rose);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: var(--soft-gray);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .intro-gif {
+            width: 120px;
+            height: 120px;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .day-counter {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            border: 2px solid var(--accent-rose);
+        }
+
+        .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            color: var(--deep-rose);
+            display: block;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .counter-text {
+            font-size: 1.2rem;
+            color: var(--soft-gray);
+            margin-top: 10px;
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            text-align: center;
+            color: var(--deep-rose);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-rose);
+            border-radius: 2px;
+        }
+
+        .message-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px;
+            margin: 40px 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border: 2px solid var(--accent-rose);
+        }
+
+        .message-placeholder {
+            min-height: 200px;
+            border: 2px dashed var(--accent-rose);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-gray);
+            font-style: italic;
+            font-size: 1.1rem;
+            background: rgba(248, 232, 232, 0.3);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid var(--accent-rose);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-content {
+            padding: 30px;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+        }
+
+        .gallery-description {
+            color: var(--soft-gray);
+            line-height: 1.6;
+            min-height: 60px;
+            border: 1px dashed var(--accent-rose);
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(248, 232, 232, 0.2);
+            font-style: italic;
+        }
+
+        .surprise-section {
+            background: linear-gradient(135deg, var(--accent-rose), var(--deep-rose));
+            color: white;
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .surprise-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .anniversary-gif {
+            width: 100px;
+            height: 100px;
+            margin: 20px;
+            border-radius: 50%;
+        }
+
+        .love-playlist {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--soft-gray);
+        }
+
+        .footer-heart {
+            font-size: 2rem;
+            color: var(--deep-rose);
+            animation: heartbeat 2s ease-in-out infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--deep-rose);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-rose);
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .message-section,
+            .surprise-section {
+                padding: 40px 20px;
+            }
+            
+            .day-counter {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/intro-jauYU8ONnfuDxyig5O2rDLIBnLqHsh.gif" alt="Cute intro" class="intro-gif">
+            <h1 class="hero-title">Happy 1st Anniversary</h1>
+            <p class="hero-subtitle">To My Beautiful Wifey</p>
+            
+            <div class="day-counter">
+                <span class="counter-number" id="dayCounter">364</span>
+                <p class="counter-text">Beautiful Days Together</p>
+                <p style="color: var(--deep-rose); font-weight: 500; margin-top: 10px;">Since September 22, 2024</p>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Special Message Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">A Special Message From Bubba</h2>
+            <div class="message-section">
+                <div class="message-placeholder">
+                    To my cute Pookie pyari si gudiya rani meri pyari si bubu🌹❤️
+                    <br><br>
+                    Happy 1st anniversary! A year ago kuch aisa hua jisko ham kbhi nhi bhul skte hai. Tumhare sath bitaya gya hrr pal ek sapne jaise he hai yrr aur agr ye sapna he hai to ham hamesa soote he rhna chahte hai. It’s time to celebrate this wonderful milestone in your life. Another year of challenges overcome, and a new year of our life to make new memories together.
+        Just wanna say you Something
+        ham dono ki jodi kabhi na tute  aur na tum todne ki kosis kre 🤞🏻.
+       hey bhagwan jii meri pyari bubu ko budhi 🧠 dena🙏🏻. Happy anniversary meri pyari dulari gudiya shona bubu😘❤️💝💗🫂🧿
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Beautiful Journey</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Pic1.jpg-lvZVueuwDLPpw7HJy2gxKeflJWVVYC.jpeg" alt="First meeting on train" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3 class="gallery-title">First Meeting - Train Station</h3>
+                        <p class="gallery-description">
+                            That 5-minute train ride was the best 5 minutes of my life. I had no idea I was meeting my future Wifey. It was love at first sight.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Pic2.jpg-Vp7TkOwKxFRJ5tiuZF2eMzEkPxco1R.jpeg" alt="First date" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3 class="gallery-title">Our First Date</h3>
+                        <p class="gallery-description">
+                            ​I was so nervous, but the moment I saw you, all my fears disappeared. That day felt like the beginning of our forever.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Pic3.jpg-hkB1HC3Rs99bPF0nFjKkF4njoJCpJx.jpeg" alt="Second date in park" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3 class="gallery-title">Park Date & Hugs</h3>
+                        <p class="gallery-description">
+                            The park date, the beautiful weather, and the warm hugs from you... this is one of my favorite memories. It was then that I knew I never wanted to let you go.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Pic4.jpg-rbmIHdlLqxjGNH7PO38Zg3DSp4CEOx.jpeg" alt="Third date sipping tea" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3 class="gallery-title">Tea Time Together</h3>
+                        <p class="gallery-description">
+                            Our third date, sipping tea and talking to you. It was so easy and perfect, just like you. I could spend a lifetime with you, just like this.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surprise Section -->
+    <section class="section">
+        <div class="container">
+            <div class="surprise-section">
+                <div class="surprise-content">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/anniversary-DD94PqgwGLudDmF60MEdytEiR8Ehh7.gif" alt="Anniversary celebration" class="anniversary-gif">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bubu-dudu-valentine%27s-day-happy-valentine%27s-day-bubu-RyMrA0QJJmKovmrshTALtcippSGCoX.gif" alt="Love bears" class="anniversary-gif">
+                    
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px;">
+                        A Little Something Extra
+                    </h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">
+                        Because every love story deserves its own soundtrack...
+                    </p>
+                    
+                    <div class="love-playlist">
+                        <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Our Love Playlist 🎵</h3>
+                        <div class="playlist-item">
+                            <span>Perfect - Ed Sheeran</span>
+                            <span>♪</span>
+                        </div>
+                        <div class="playlist-item">
+                            <span>All of Me - John Legend</span>
+                            <span>♪</span>
+                        </div>
+                        <div class="playlist-item">
+                            <span>Thinking Out Loud - Ed Sheeran</span>
+                            <span>♪</span>
+                        </div>
+                        <div class="playlist-item">
+                            <span>A Thousand Years - Christina Perri</span>
+                            <span>♪</span>
+                        </div>
+                        <div class="playlist-item">
+                            <span>Make You Feel My Love - Adele</span>
+                            <span>♪</span>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 30px; font-style: italic; opacity: 0.8;">
+                        "Every love story is beautiful, but ours is my favorite" ❤️
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 1.2rem;">
+                Made with <span class="footer-heart">❤️</span> by Bubba for Wifey
+            </p>
+            <p style="margin-top: 10px; opacity: 0.7;">
+                Here's to many more beautiful years together
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('floating-hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 2000);
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        setInterval(createSparkle, 500);
+
+        // Update day counter
+        function updateDayCounter() {
+            const startDate = new Date('2024-09-22');
+            const currentDate = new Date();
+            const timeDifference = currentDate.getTime() - startDate.getTime();
+            const daysDifference = Math.floor(timeDifference / (1000 * 3600 * 24));
+            
+            document.getElementById('dayCounter').textContent = daysDifference;
+        }
+
+        updateDayCounter();
+
+        // Smooth scrolling for scroll indicator
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.querySelector('.section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all gallery items and sections
+        document.querySelectorAll('.gallery-item, .section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
